@@ -31,6 +31,11 @@
     header nav::-webkit-scrollbar { display:none; }
     header nav a { flex:0 0 auto; padding:14px 0; }
     header > div:nth-child(2) > a:last-child { display:flex !important; align-items:center; min-height:44px; }
+    .handling-section { height:auto !important; min-height:600px; }
+    .handling-copy { width:100% !important; max-width:520px !important; }
+    .handling-title-line { white-space:normal !important; }
+    .handling-shortcuts { flex-wrap:wrap; row-gap:12px !important; }
+    .handling-scrim { background:linear-gradient(180deg,rgba(11,14,18,.94) 0%,rgba(11,14,18,.78) 55%,rgba(11,14,18,.5) 100%) !important; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -179,15 +184,15 @@
     </div>
   </section>
 
-  <section style="position:relative;height:min(66vh,620px);overflow:hidden;border-top:1px solid #232a33;border-bottom:1px solid #232a33">
-    <video src="uploads/coolemechanics.mp4" poster="assets/posters/coolemechanics.webp" loop="{{ yes }}" muted="{{ yes }}" playsInline="{{ yes }}" preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>
-    <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,14,18,.92) 0%,rgba(11,14,18,.62) 46%,rgba(11,14,18,.2) 100%)"></div>
+  <section class="handling-section" style="position:relative;height:min(66vh,620px);overflow:hidden;border-top:1px solid #232a33;border-bottom:1px solid #232a33">
+    <video src="uploads/coolemechanics.mp4" poster="assets/posters/coolemechanics.webp" loop="{{ yes }}" muted="{{ yes }}" playsInline="{{ yes }}" preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%"></video>
+    <div class="handling-scrim" style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,14,18,.94) 0%,rgba(11,14,18,.7) 38%,rgba(11,14,18,.28) 68%,rgba(11,14,18,.12) 100%)"></div>
     <div style="position:relative;height:100%;display:flex;align-items:center;max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,44px)">
-      <div data-reveal="1" style="max-width:34ch">
+      <div class="handling-copy" data-reveal="1" style="width:min(100%,620px);max-width:620px">
         <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#f2c010;margin-bottom:16px">// 02 &mdash; Handling</div>
-        <h2 style="font-family:Staatliches,sans-serif;font-weight:400;font-size:clamp(32px,5.4vw,72px);line-height:.92;margin:0 0 18px;color:#f7f4e8">If you can see it,<br />you can pick it up</h2>
-        <p style="margin:0;font-size:17px;line-height:1.62;color:#c8d0d8">Grab items, move objects, restack crates. Every crate, can and cable on your shelves is a physical thing you put there yourself.</p>
-        <div style="display:flex;gap:10px;margin-top:26px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#98a3af">
+        <h2 class="handling-title" style="font-family:Staatliches,sans-serif;font-weight:400;font-size:clamp(40px,4.4vw,68px);line-height:.92;margin:0 0 18px;color:#f7f4e8"><span class="handling-title-line" style="display:block;white-space:nowrap">If you can see it,</span><span class="handling-title-line" style="display:block;white-space:nowrap">you can pick it up</span></h2>
+        <p style="max-width:520px;margin:0;font-size:17px;line-height:1.62;color:#c8d0d8">Grab items, move objects, restack crates. Every crate, can and cable on your shelves is a physical thing you put there yourself.</p>
+        <div class="handling-shortcuts" style="display:flex;gap:10px;margin-top:26px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:#98a3af">
           <span style="border:1px solid #4a5460;background:#1a1f26;padding:6px 11px;color:#f5f2e6">G</span><span style="align-self:center">Grab item</span>
           <span style="border:1px solid #4a5460;background:#1a1f26;padding:6px 11px;color:#f5f2e6;margin-left:14px">T</span><span style="align-self:center">Move object</span>
         </div>

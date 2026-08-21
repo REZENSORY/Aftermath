@@ -84,7 +84,8 @@ try {
 
   const prerenderDir = resolve(outputDir, "..", "prerender");
   await mkdir(prerenderDir, { recursive: true });
-  await writeFile(resolve(prerenderDir, "home.html"), `${snapshot}\n`);
+  const normalizedSnapshot = snapshot.replace(/[\t ]+$/gm, "");
+  await writeFile(resolve(prerenderDir, "home.html"), `${normalizedSnapshot}\n`);
 } finally {
   await browser.close();
   await new Promise((resolveClose) => server.close(resolveClose));
