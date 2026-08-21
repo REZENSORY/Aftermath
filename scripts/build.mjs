@@ -35,7 +35,7 @@ async function exists(path) {
 function metadata(siteUrl, fontCss) {
   const title = "AFTERMATH: Bunker Trader — Post-apocalyptic Trading Simulation";
   const description = "Build a safe trading hub after the apocalypse. Trade, craft, scavenge the surface and recruit survivors in AFTERMATH: Bunker Trader.";
-  const image = `${siteUrl}/assets/og.png`;
+  const image = `${siteUrl}/assets/og.jpg`;
   const gameImage = `${siteUrl}/assets/keyart-hero.jpg`;
   const structuredData = JSON.stringify({
     "@context": "https://schema.org",
@@ -60,6 +60,7 @@ function metadata(siteUrl, fontCss) {
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${siteUrl}/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="image_src" href="${image}">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/keyart-hero.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="preload" href="/fonts/staatliches-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -73,15 +74,15 @@ function metadata(siteUrl, fontCss) {
 <meta property="og:url" content="${siteUrl}/">
 <meta property="og:image" content="${image}">
 <meta property="og:image:secure_url" content="${image}">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1731">
-<meta property="og:image:height" content="909">
-<meta property="og:image:alt" content="AFTERMATH: Bunker Trader unofficial companion website — guides, market, builds and tools">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AFTERMATH: Bunker Trader — Post-apocalyptic Trading Simulation">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escapeHtml(title)}">
 <meta name="twitter:description" content="${escapeHtml(description)}">
 <meta name="twitter:image" content="${image}">
-<meta name="twitter:image:alt" content="AFTERMATH: Bunker Trader unofficial companion website — guides, market, builds and tools">
+<meta name="twitter:image:alt" content="AFTERMATH: Bunker Trader — Post-apocalyptic Trading Simulation">
 <script type="application/ld+json">${structuredData}</script>
 <style>
   x-dc { display: none !important; }
@@ -157,6 +158,7 @@ export async function build({ includePrerender = true } = {}) {
   await copyFile(resolve(root, "_headers"), resolve(outputDir, "_headers"));
   await mkdir(resolve(outputDir, "assets"), { recursive: true });
   await copyFile(resolve(root, "assets", "keyart-hero.jpg"), resolve(outputDir, "assets", "keyart-hero.jpg"));
+  await copyFile(resolve(root, "assets", "og.jpg"), resolve(outputDir, "assets", "og.jpg"));
   await copyFile(resolve(root, "assets", "og.png"), resolve(outputDir, "assets", "og.png"));
   await copyFile(resolve(root, "node_modules", "react", "umd", "react.production.min.js"), resolve(outputDir, "vendor", "react.production.min.js"));
   await copyFile(resolve(root, "node_modules", "react-dom", "umd", "react-dom.production.min.js"), resolve(outputDir, "vendor", "react-dom.production.min.js"));
