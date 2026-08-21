@@ -22,7 +22,7 @@
   .language-button[aria-pressed="true"] { background:#f2c010;border-color:#f2c010;filter:grayscale(0);opacity:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22); }
   .language-button:focus-visible { outline:2px solid #ffdc57;outline-offset:2px; }
   .language-button svg { width:20px;height:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.28); }
-  @keyframes ken { from { transform: scale(1.16); } to { transform: scale(1.3); } }
+  @keyframes ken { from { transform: scale(1.05); } to { transform: scale(1.18); } }
   @keyframes marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @keyframes flick { 0%,100% { opacity:.85 } 42% { opacity:.62 } 44% { opacity:.95 } 61% { opacity:.7 } }
   @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(7px) } }
@@ -85,7 +85,7 @@
   <main>
 
   <section id="top" style="position:relative;min-height:min(92vh,900px);display:flex;align-items:center;overflow:hidden;background:#0b0e12">
-    <img src="assets/keyart-hero.webp" alt="AFTERMATH: Bunker Trader key art" width="1672" height="941" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 50%" />
+    <img src="assets/keyart-hero.webp" alt="AFTERMATH: Bunker Trader key art" width="1672" height="941" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% 50%;animation:ken 26s ease-in-out infinite alternate;will-change:transform" />
     <div style="position:absolute;inset:0;background:linear-gradient(95deg,#090c10 0%,rgba(9,12,16,.95) 30%,rgba(9,12,16,.66) 56%,rgba(9,12,16,.12) 100%)"></div>
     <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(9,12,16,.92) 0%,transparent 34%)"></div>
     <div style="position:relative;width:100%;max-width:1240px;margin:0 auto;padding:clamp(52px,7vw,96px) clamp(18px,4vw,44px)">
@@ -578,7 +578,8 @@
   <section style="position:relative;padding:clamp(80px,10vw,140px) 0;background:#0d1015;overflow:hidden;text-align:center">
     <img src="assets/keyart-hero.webp" alt="" width="1672" height="941" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 46%;opacity:.3;filter:saturate(.7)" />
     <div style="position:absolute;inset:0;background:linear-gradient(rgba(13,16,21,.78),rgba(13,16,21,.95))"></div>
-    <div style="position:relative;max-width:820px;margin:0 auto;padding:0 clamp(18px,4vw,44px)">
+    <canvas id="aftermath-particles" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2"></canvas>
+    <div style="position:relative;max-width:820px;margin:0 auto;padding:0 clamp(18px,4vw,44px);z-index:3">
       <h2 data-reveal="1" style="font-family:Staatliches,sans-serif;font-weight:400;font-size:clamp(38px,6.4vw,88px);line-height:.9;margin:0 0 22px;color:#f7f4e8">Save it for<br />the aftermath</h2>
       <p data-reveal="1" data-delay="70" style="margin:0 auto 34px;max-width:46ch;font-size:17px;line-height:1.62;color:#c3cbd4">Wishlisting is the whole marketing budget of a small studio. It costs you nothing and tells Steam the bunker is worth showing.</p>
       <a data-reveal="1" data-delay="140" href="https://store.steampowered.com/app/5056230/AFTERMATH_Bunker_Trader/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;background:#f2c010;color:#12151a;font-family:'Space Mono',monospace;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;padding:20px 32px;border:1px solid #f2c010;transition:transform .2s cubic-bezier(.2,.9,.2,1),box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 16px 38px rgba(242,192,16,.3)">Wishlist on Steam <span style="font-size:17px">&#8599;</span></a>
@@ -887,6 +888,7 @@ class Component extends DCLogic {
     this.applyLanguage(savedLanguage);
     if (savedLanguage !== this.state.language) this.setState({ language: savedLanguage });
     this.playVideos();
+    this.initParticles();
     this.scanReveals();
     this.scanTimer = setInterval(() => {
       this.scanReveals();
@@ -921,6 +923,7 @@ class Component extends DCLogic {
 
   componentDidUpdate() {
     this.playVideos();
+    this.initParticles();
     this.scanReveals();
     this.applyLanguage(this.state.language);
   }
@@ -933,6 +936,7 @@ class Component extends DCLogic {
     clearInterval(this.scanTimer);
     clearInterval(this.safetyTimer);
     if (this.videoObserver) this.videoObserver.disconnect();
+    if (this.particleCleanup) this.particleCleanup();
   }
 
   setLanguage(language) {
@@ -1031,6 +1035,102 @@ class Component extends DCLogic {
         if (play && play.catch) play.catch(() => {});
       }
     });
+  }
+
+  initParticles() {
+    const canvas = document.getElementById('aftermath-particles');
+    if (!canvas || canvas.__particlesInit) return;
+    canvas.__particlesInit = true;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0, height = 0, animationFrame = null;
+    let isVisible = false;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.width = Math.round(rect.width * dpr);
+      height = canvas.height = Math.round(rect.height * dpr);
+    };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    const count = 35;
+    const colors = [
+      'rgba(242,192,16,',   // amber gold
+      'rgba(255,220,87,',   // bright warm
+      'rgba(228,231,234,',  // soft ash
+      'rgba(214,162,38,'    // deep bronze
+    ];
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const particles = Array.from({ length: count }, () => ({
+      x: Math.random() * (width || 800),
+      y: Math.random() * (height || 400),
+      r: (Math.random() * 1.8 + 0.8) * dpr,
+      vx: (Math.random() - 0.5) * 0.4 * dpr,
+      vy: -(Math.random() * 0.5 + 0.25) * dpr,
+      alpha: Math.random() * 0.4 + 0.15,
+      baseAlpha: Math.random() * 0.4 + 0.15,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      pulse: Math.random() * Math.PI * 2,
+      pulseSpeed: Math.random() * 0.03 + 0.015
+    }));
+
+    const render = () => {
+      if (!isVisible || prefersReducedMotion) return;
+      ctx.clearRect(0, 0, width, height);
+
+      particles.forEach((p) => {
+        p.pulse += p.pulseSpeed;
+        const currentAlpha = p.baseAlpha * (0.65 + 0.35 * Math.sin(p.pulse));
+        p.x += p.vx + Math.sin(p.pulse * 0.6) * 0.25;
+        p.y += p.vy;
+
+        if (p.y < -10) {
+          p.y = height + 10;
+          p.x = Math.random() * width;
+        }
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color + currentAlpha.toFixed(3) + ')';
+        ctx.shadowColor = '#f2c010';
+        ctx.shadowBlur = p.r * 2.5;
+        ctx.fill();
+      });
+
+      animationFrame = requestAnimationFrame(render);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          isVisible = entry.isIntersecting;
+          if (isVisible) {
+            cancelAnimationFrame(animationFrame);
+            animationFrame = requestAnimationFrame(render);
+          } else {
+            cancelAnimationFrame(animationFrame);
+          }
+        });
+      }, { threshold: 0.05 });
+      observer.observe(canvas);
+      this.particleObserver = observer;
+    } else {
+      isVisible = true;
+      animationFrame = requestAnimationFrame(render);
+    }
+
+    this.particleCleanup = () => {
+      window.removeEventListener('resize', resize);
+      cancelAnimationFrame(animationFrame);
+      if (this.particleObserver) this.particleObserver.disconnect();
+    };
   }
 
   reveal(el) {
