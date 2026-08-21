@@ -16,6 +16,12 @@
   a:hover { color: #ffdc57; }
   ::selection { background: #f2c010; color: #0d1015; }
   input:focus { outline: none; }
+  .language-switcher { display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;padding:2px;border:1px solid #303946;background:#0d1117; }
+  .language-button { width:30px;height:28px;display:grid;place-items:center;padding:0;border:1px solid transparent;background:transparent;color:#98a3af;font-size:16px;line-height:1;cursor:pointer;filter:grayscale(.72);opacity:.68;transition:background .18s ease,border-color .18s ease,filter .18s ease,opacity .18s ease,transform .18s ease; }
+  .language-button:hover { background:#1a2028;border-color:#3b4653;filter:grayscale(0);opacity:1;transform:translateY(-1px); }
+  .language-button[aria-pressed="true"] { background:#f2c010;border-color:#f2c010;filter:grayscale(0);opacity:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22); }
+  .language-button:focus-visible { outline:2px solid #ffdc57;outline-offset:2px; }
+  .language-button svg { width:20px;height:13px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.28); }
   @keyframes ken { from { transform: scale(1.16); } to { transform: scale(1.3); } }
   @keyframes marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @keyframes flick { 0%,100% { opacity:.85 } 42% { opacity:.62 } 44% { opacity:.95 } 61% { opacity:.7 } }
@@ -53,7 +59,18 @@
         <span style="font-family:Staatliches,sans-serif;font-size:26px;letter-spacing:.06em;color:#f5f2e6">AFTERMATH</span>
         <span style="font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.32em;color:#f2c010;padding-top:4px">BUNKER TRADER</span>
       </a>
-      <nav style="display:flex;flex-wrap:wrap;gap:12px 22px;margin-left:auto;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase">
+      <nav aria-label="Main navigation" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-left:auto;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase">
+        <div class="language-switcher" role="group" aria-label="Language">
+          <button class="language-button" type="button" onClick="{{ useEnglish }}" aria-label="English" title="English" aria-pressed="{{ englishActive }}">
+            <svg viewBox="0 0 60 36" aria-hidden="true" focusable="false"><rect width="60" height="36" fill="#012169"/><path d="M0 0L60 36M60 0L0 36" stroke="#fff" stroke-width="7"/><path d="M0 0L60 36M60 0L0 36" stroke="#c8102e" stroke-width="3.5"/><path d="M30 0V36M0 18H60" stroke="#fff" stroke-width="11"/><path d="M30 0V36M0 18H60" stroke="#c8102e" stroke-width="6"/></svg>
+          </button>
+          <button class="language-button" type="button" onClick="{{ useGerman }}" aria-label="German" title="German" aria-pressed="{{ germanActive }}">
+            <svg viewBox="0 0 60 36" aria-hidden="true" focusable="false"><path fill="#151515" d="M0 0h60v12H0z"/><path fill="#dd0000" d="M0 12h60v12H0z"/><path fill="#ffce00" d="M0 24h60v12H0z"/></svg>
+          </button>
+          <button class="language-button" type="button" onClick="{{ useFrench }}" aria-label="French" title="French" aria-pressed="{{ frenchActive }}">
+            <svg viewBox="0 0 60 36" aria-hidden="true" focusable="false"><path fill="#0055a4" d="M0 0h20v36H0z"/><path fill="#fff" d="M20 0h20v36H20z"/><path fill="#ef4135" d="M40 0h20v36H40z"/></svg>
+          </button>
+        </div>
         <a href="#gameplay" style="color:#98a3af" style-hover="color:#f2c010">Gameplay</a>
         <a href="#systems" style="color:#98a3af" style-hover="color:#f2c010">Systems</a>
         <a href="#day" style="color:#98a3af" style-hover="color:#f2c010">A Day</a>
@@ -386,7 +403,7 @@
                   </sc-for>
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px dashed rgba(0,0,0,.18);padding-top:10px;margin-top:8px;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.12em;color:#5a5b53">
-                  <span>{{ r.cost }} BULLETS</span><span>FILE &#8250;</span>
+                  <span>{{ r.costLabel }}</span><span>FILE &#8250;</span>
                 </div>
                 <sc-if value="{{ r.hired }}" hint-placeholder-val="{{ false }}">
                   <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(233,227,207,.55)">
@@ -402,7 +419,7 @@
                 <div style="display:flex;flex-direction:column;gap:5px;font-family:'Space Mono',monospace;font-size:11px;color:#4c4d45;margin:16px 0">
                   <div style="display:flex;justify-content:space-between"><span>BEST AT</span><span style="color:#1b1c19">{{ r.best }}</span></div>
                   <div style="display:flex;justify-content:space-between"><span>WEAK AT</span><span style="color:#1b1c19">{{ r.worst }}</span></div>
-                  <div style="display:flex;justify-content:space-between"><span>COST</span><span style="color:#1b1c19">{{ r.cost }} bullets</span></div>
+                  <div style="display:flex;justify-content:space-between"><span>COST</span><span style="color:#1b1c19">{{ r.costLabelLower }}</span></div>
                 </div>
                 <button type="button" onClick="{{ r.hire }}" style="{{ r.hireStyle }}">{{ r.hireLabel }}</button>
               </div>
@@ -623,6 +640,197 @@
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+const LOCALIZED_COPY = [
+  ['Main navigation', 'Hauptnavigation', 'Navigation principale'],
+  ['Language', 'Sprache', 'Langue'],
+  ['English', 'Englisch', 'Anglais'],
+  ['German', 'Deutsch', 'Allemand'],
+  ['French', 'Französisch', 'Français'],
+  ['Gameplay', 'Spielablauf', 'Gameplay'],
+  ['Systems', 'Systeme', 'Systèmes'],
+  ['A Day', 'Ein Tag', 'Une journée'],
+  ['Recruits', 'Rekruten', 'Recrues'],
+  ['Screens', 'Bilder', 'Images'],
+  ['Screenshots', 'Screenshots', 'Captures d’écran'],
+  ['Devlog', 'Devlog', 'Journal de développement'],
+  ['Wishlist', 'Wunschliste', 'Liste de souhaits'],
+  ['Wishlist on Steam', 'Auf Steam wünschen', 'Ajouter aux souhaits Steam'],
+  ['See the bunker', 'Bunker ansehen', 'Voir le bunker'],
+  ['Simulation · Post-apocalyptic · Single-player', 'Simulation · Postapokalypse · Einzelspieler', 'Simulation · Post-apocalyptique · Solo'],
+  ['The surface is lost.', 'Die Oberfläche ist verloren.', 'La surface est perdue.'],
+  ['The counter is open.', 'Der Tresen ist geöffnet.', 'Le comptoir est ouvert.'],
+  ['A simulation game where your bunker becomes the safe space survivors need. Trade and craft items, organize them in storage, scavenge the surface yourself and hire personnel to send out on expeditions.', 'Ein Simulationsspiel, in dem dein Bunker zum sicheren Zufluchtsort für Überlebende wird. Handle und fertige Gegenstände, organisiere deine Lager, plündere selbst die Oberfläche und schicke angeheuerte Leute auf Expeditionen.', 'Un jeu de simulation où votre bunker devient le refuge dont les survivants ont besoin. Échangez et fabriquez des objets, organisez vos réserves, explorez vous-même la surface et recrutez du personnel pour partir en expédition.'],
+  ['SCROLL', 'SCROLLEN', 'DÉFILER'],
+  ['Day 9 — 16:00', 'Tag 9 — 16:00', 'Jour 9 — 16:00'],
+  ['Ammo is currency', 'Munition ist Währung', 'Les munitions sont la monnaie'],
+  ['Customer at counter', 'Kunde am Tresen', 'Client au comptoir'],
+  ['Crafting has finished', 'Herstellung abgeschlossen', 'Fabrication terminée'],
+  ['Water collector is full', 'Wassersammler ist voll', 'Le collecteur d’eau est plein'],
+  ['Clean tables', 'Tische reinigen', 'Nettoyer les tables'],
+  ['Open up the bunker', 'Bunker öffnen', 'Ouvrir le bunker'],
+  ['Team returned from expedition', 'Team von Expedition zurück', 'Équipe revenue d’expédition'],
+  ['// 01 — What you do down there', '// 01 — Was du dort unten tust', '// 01 — Ce que vous faites sous terre'],
+  ['Four jobs, one bunker', 'Vier Aufgaben, ein Bunker', 'Quatre métiers, un bunker'],
+  ['Shopkeeping under three metres of concrete. Everything you sell, you had to find, buy or build first.', 'Ladenbetrieb unter drei Metern Beton. Alles, was du verkaufst, musstest du vorher finden, kaufen oder bauen.', 'Une boutique sous trois mètres de béton. Tout ce que vous vendez, vous avez d’abord dû le trouver, l’acheter ou le fabriquer.'],
+  ['Trade', 'Handeln', 'Commercer'],
+  ['Buy and sell a variety of items. Survivors will return and bring more valuable loot.', 'Kaufe und verkaufe verschiedenste Gegenstände. Überlebende kehren zurück und bringen wertvollere Beute mit.', 'Achetez et vendez toutes sortes d’objets. Les survivants reviendront avec un butin plus précieux.'],
+  ['Haggle margins', 'Preise aushandeln', 'Négocier les marges'],
+  ['Trust & mood', 'Vertrauen & Stimmung', 'Confiance et humeur'],
+  ['Pay in bullets', 'Mit Patronen zahlen', 'Payer en balles'],
+  ['Organize', 'Organisieren', 'Organiser'],
+  ['Build different furniture and storage crates — place them wherever you like.', 'Baue verschiedene Möbel und Lagerkisten — und platziere sie, wo du möchtest.', 'Fabriquez des meubles et des caisses de stockage — placez-les où bon vous semble.'],
+  ['Free placement', 'Freie Platzierung', 'Placement libre'],
+  ['Physics handling', 'Physische Handhabung', 'Manipulation physique'],
+  ['Shelf logic', 'Regalsystem', 'Gestion des étagères'],
+  ['Your bunker', 'Dein Bunker', 'Votre bunker'],
+  ['Improve and utilize your bunker in many ways. Water, power, a workshop, and rooms that earn their keep.', 'Verbessere und nutze deinen Bunker auf viele Arten: Wasser, Strom, eine Werkstatt und Räume, die sich bezahlt machen.', 'Améliorez et exploitez votre bunker de multiples façons : eau, électricité, atelier et pièces qui rapportent.'],
+  ['Water collector', 'Wassersammler', 'Collecteur d’eau'],
+  ['Workshop tiers', 'Werkstattstufen', 'Niveaux d’atelier'],
+  ['Request board', 'Auftragstafel', 'Tableau des demandes'],
+  ['Your army', 'Deine Truppe', 'Votre troupe'],
+  ['Recruit personnel, team them up and send them out on expeditions.', 'Rekrutiere Personal, stelle Teams zusammen und schicke sie auf Expeditionen.', 'Recrutez du personnel, formez des équipes et envoyez-les en expédition.'],
+  ['Barracks', 'Kaserne', 'Caserne'],
+  ['Aid, scout, raid', 'Helfen, erkunden, überfallen', 'Aider, explorer, piller'],
+  ['Level ups', 'Stufenaufstiege', 'Montées de niveau'],
+  ['// 02 — Handling', '// 02 — Handhabung', '// 02 — Manipulation'],
+  ['If you can see it,', 'Wenn du es siehst,', 'Si vous le voyez,'],
+  ['you can pick it up', 'kannst du es aufheben', 'vous pouvez le saisir'],
+  ['Grab items, move objects, restack crates. Every crate, can and cable on your shelves is a physical thing you put there yourself.', 'Greife Gegenstände, bewege Objekte und staple Kisten neu. Jede Kiste, Dose und jedes Kabel in deinen Regalen ist ein physisches Objekt, das du selbst dort abgelegt hast.', 'Saisissez des objets, déplacez-les et réorganisez les caisses. Chaque caisse, boîte et câble sur vos étagères est un objet physique que vous avez placé vous-même.'],
+  ['Grab item', 'Gegenstand greifen', 'Saisir l’objet'],
+  ['Move object', 'Objekt bewegen', 'Déplacer l’objet'],
+  ['// 03 — Systems', '// 03 — Systeme', '// 03 — Systèmes'],
+  ['Everything running at once', 'Alles läuft gleichzeitig', 'Tout fonctionne en même temps'],
+  ['Build', 'Bauen', 'Construire'],
+  ['Buy items, sell items, turn a profit.', 'Gegenstände kaufen, verkaufen und Gewinn machen.', 'Achetez, vendez et faites du profit.'],
+  ['Craft', 'Herstellen', 'Fabriquer'],
+  ['Build and upgrade your workshop, craft more valuable items.', 'Baue deine Werkstatt aus und stelle wertvollere Gegenstände her.', 'Construisez et améliorez votre atelier pour fabriquer des objets plus précieux.'],
+  ['Place furniture and storage to organize your items.', 'Platziere Möbel und Lager, um deine Gegenstände zu organisieren.', 'Placez meubles et rangements pour organiser vos objets.'],
+  ['Expeditions', 'Expeditionen', 'Expéditions'],
+  ['Organize teams depending on the strengths of your personnel.', 'Stelle Teams passend zu den Stärken deines Personals zusammen.', 'Formez des équipes selon les forces de votre personnel.'],
+  ['Survivors', 'Überlebende', 'Survivants'],
+  ['Persistent survivors level up, bring more loot, and increase your turnover.', 'Treue Überlebende steigen auf, bringen mehr Beute und erhöhen deinen Umsatz.', 'Les survivants fidèles progressent, rapportent plus de butin et augmentent votre chiffre d’affaires.'],
+  ['Offer jobs to survivors and let them put in orders themselves.', 'Biete Überlebenden Jobs an und lass sie selbst Bestellungen aufgeben.', 'Proposez des missions aux survivants et laissez-les passer eux-mêmes des commandes.'],
+  ['Scavenge', 'Plündern', 'Récupérer'],
+  ['Brave the surface yourself and replenish your stores.', 'Wage dich selbst an die Oberfläche und fülle deine Vorräte auf.', 'Affrontez vous-même la surface pour reconstituer vos réserves.'],
+  ['// 04 — One shift', '// 04 — Eine Schicht', '// 04 — Un service'],
+  ['A day in the bunker', 'Ein Tag im Bunker', 'Une journée dans le bunker'],
+  ['DAY 9', 'TAG 9', 'JOUR 9'],
+  ['The water collector filled overnight. Empty it, wipe the tables, unlock the blast door before the first knock.', 'Der Wassersammler hat sich über Nacht gefüllt. Leere ihn, wische die Tische ab und entriegle das Schott vor dem ersten Klopfen.', 'Le collecteur d’eau s’est rempli pendant la nuit. Videz-le, nettoyez les tables et déverrouillez la porte blindée avant le premier visiteur.'],
+  ['He wants clean water and he is selling something dirty. Trust sits at 30 percent. Every price you name moves it.', 'Er will sauberes Wasser und verkauft etwas Schmutziges. Das Vertrauen liegt bei 30 Prozent. Jeder genannte Preis verändert es.', 'Il veut de l’eau propre et vend quelque chose de sale. La confiance est à 30 %. Chaque prix proposé la fait évoluer.'],
+  ['Scrap in, something sellable out. Upgrade the workshop and the margins stop being embarrassing.', 'Schrott rein, Verkaufsware raus. Verbessere die Werkstatt, damit sich deine Marge endlich sehen lassen kann.', 'De la ferraille entre, un objet vendable sort. Améliorez l’atelier et vos marges finiront par être honorables.'],
+  ['Shelves are thin, so you go up yourself. Firearms, torchlight, and things up there that used to be customers.', 'Die Regale leeren sich, also gehst du selbst nach oben. Schusswaffen, Taschenlampenlicht und Dinge, die einmal Kunden waren.', 'Les étagères se vident, alors vous montez vous-même. Armes à feu, lampe torche et créatures qui furent autrefois des clients.'],
+  ['Send your teams out into the world — aid settlements, scout, scavenge and raid.', 'Schicke deine Teams hinaus — hilf Siedlungen, erkunde, plündere und überfalle.', 'Envoyez vos équipes dehors — aidez des colonies, explorez, récupérez et pillez.'],
+  ['Hiring hour', 'Zeit zum Anheuern', 'Heure du recrutement'],
+  ['// 05 — Recruiting', '// 05 — Rekrutierung', '// 05 — Recrutement'],
+  ['Spend your bullets wisely', 'Setze deine Patronen klug ein', 'Dépensez vos balles avec soin'],
+  ['Four names on the board, five bunks free, and not enough bullets for the good one. Pick a team, send it out.', 'Vier Namen an der Tafel, fünf freie Pritschen und nicht genug Patronen für den besten Kandidaten. Stelle ein Team zusammen und schicke es los.', 'Quatre noms au tableau, cinq couchettes libres et pas assez de balles pour le meilleur candidat. Formez une équipe et envoyez-la dehors.'],
+  ['Tap a card to read the file. Hire the ones you can afford — this is a mock-up of the in-game board, not the game itself.', 'Klicke eine Karte an, um die Akte zu lesen. Stelle ein, wen du dir leisten kannst — dies ist ein Modell der Tafel im Spiel, nicht das Spiel selbst.', 'Sélectionnez une carte pour lire le dossier. Recrutez ceux que vous pouvez payer — ceci est une maquette du tableau du jeu, pas le jeu lui-même.'],
+  ['BULLETS', 'PATRONEN', 'BALLES'],
+  ['bullets', 'Patronen', 'balles'],
+  ['FILE ›', 'AKTE ›', 'DOSSIER ›'],
+  ['TEAM', 'TEAM', 'ÉQUIPE'],
+  ['PERSONNEL FILE', 'PERSONALAKTE', 'DOSSIER DU PERSONNEL'],
+  ['BEST AT', 'STÄRKE', 'POINT FORT'],
+  ['WEAK AT', 'SCHWÄCHE', 'POINT FAIBLE'],
+  ['COST', 'KOSTEN', 'COÛT'],
+  ['HIRED', 'ANGEHEUERT', 'RECRUTÉ'],
+  ['Combat', 'Kampf', 'Combat'],
+  ['Defense', 'Verteidigung', 'Défense'],
+  ['Medic', 'Medizin', 'Soins'],
+  ['Salvage', 'Bergung', 'Récupération'],
+  ['Command', 'Führung', 'Commandement'],
+  ['Wide-eyed Mole', 'Hellwacher Maulwurf', 'Taupe aux yeux grands ouverts'],
+  ['Adventurous Lion', 'Abenteuerlustiger Löwe', 'Lion aventurier'],
+  ['Important Salamander', 'Wichtiger Salamander', 'Salamandre importante'],
+  ['Fantastic Piranha', 'Fantastischer Piranha', 'Piranha fantastique'],
+  ['Shoots first. Reads the request board second.', 'Schießt zuerst. Liest danach die Auftragstafel.', 'Tire d’abord. Lit ensuite le tableau des demandes.'],
+  ['Volunteers for everything. Comes back with something.', 'Meldet sich für alles. Bringt immer etwas zurück.', 'Se porte volontaire pour tout. Revient toujours avec quelque chose.'],
+  ['Takes point. Takes credit. Takes the last ration.', 'Geht voran. Erntet den Ruhm. Nimmt die letzte Ration.', 'Ouvre la marche. S’attribue le mérite. Prend la dernière ration.'],
+  ['Rebuilds a workbench in an afternoon, then shoots at it.', 'Baut an einem Nachmittag eine Werkbank neu und schießt dann darauf.', 'Reconstruit un établi en un après-midi, puis lui tire dessus.'],
+  ['In the barracks', 'In der Kaserne', 'Dans la caserne'],
+  ['Cannot afford', 'Nicht bezahlbar', 'Trop cher'],
+  ['Hire for', 'Anheuern für', 'Recruter pour'],
+  ['Not enough bullets for', 'Nicht genug Patronen für', 'Pas assez de balles pour'],
+  ['Sell something first.', 'Verkaufe zuerst etwas.', 'Vendez d’abord quelque chose.'],
+  ['joined the barracks for', 'ist der Kaserne beigetreten für', 'a rejoint la caserne pour'],
+  ['bullets.', 'Patronen.', 'balles.'],
+  ['// 06 — Screens', '// 06 — Bilder', '// 06 — Images'],
+  ['Straight from the build', 'Direkt aus dem Build', 'Directement tiré du jeu'],
+  ['Five screens · click to enlarge', 'Fünf Bilder · zum Vergrößern klicken', 'Cinq images · cliquez pour agrandir'],
+  ['Surface run under fire', 'Oberflächenmission unter Beschuss', 'Sortie en surface sous le feu'],
+  ['Scavenging — hostile contact', 'Plünderung — feindlicher Kontakt', 'Récupération — contact hostile'],
+  ['Surface run', 'Oberflächenmission', 'Sortie en surface'],
+  ['Customer at the counter', 'Kunde am Tresen', 'Client au comptoir'],
+  ['Haggling over clean water', 'Feilschen um sauberes Wasser', 'Marchandage pour de l’eau propre'],
+  ['The recruiting board', 'Die Rekrutierungstafel', 'Le tableau de recrutement'],
+  ['Recruiting board', 'Rekrutierungstafel', 'Tableau de recrutement'],
+  ['Stock on the shelves', 'Ware in den Regalen', 'Stock sur les étagères'],
+  ['Crafted goods on the shelves', 'Hergestellte Waren in den Regalen', 'Objets fabriqués sur les étagères'],
+  ['Crafted goods on the storage shelves', 'Hergestellte Waren in den Lagerregalen', 'Objets fabriqués sur les rayonnages'],
+  ['Inside the bunker', 'Im Bunker', 'Dans le bunker'],
+  ['Trading screen', 'Handelsansicht', 'Écran de commerce'],
+  ['// 07 — Devlog', '// 07 — Devlog', '// 07 — Journal de développement'],
+  ['Notes from the workshop', 'Notizen aus der Werkstatt', 'Notes de l’atelier'],
+  ['All updates on Steam', 'Alle Updates auf Steam', 'Toutes les actualités sur Steam'],
+  ['The page is live', 'Die Seite ist online', 'Le site est en ligne'],
+  ['AFTERMATH: Bunker Trader can now be wishlisted on Steam. Planned release is Q4 2026, and every wishlist genuinely moves the needle for a small shop.', 'AFTERMATH: Bunker Trader kann jetzt auf Steam zur Wunschliste hinzugefügt werden. Die Veröffentlichung ist für Q4 2026 geplant, und jeder Eintrag hilft einem kleinen Studio wirklich weiter.', 'AFTERMATH: Bunker Trader peut désormais être ajouté à votre liste de souhaits Steam. La sortie est prévue au T4 2026, et chaque ajout aide réellement un petit studio.'],
+  ['What is in the build', 'Was im Build steckt', 'Ce que contient le jeu'],
+  ['Trading, crafting, storage, the request board, barracks and expeditions all run end to end. Balancing the economy is the long job now.', 'Handel, Herstellung, Lager, Auftragstafel, Kaserne und Expeditionen funktionieren durchgängig. Jetzt ist die Balance der Wirtschaft die große Aufgabe.', 'Commerce, fabrication, stockage, tableau des demandes, caserne et expéditions fonctionnent de bout en bout. Le grand chantier est maintenant l’équilibrage de l’économie.'],
+  ['Going up yourself', 'Selbst nach oben gehen', 'Monter soi-même'],
+  ['Surface scavenging is in. There are zombies, there are firearms, and the blood splatter can be switched off in the options menu.', 'Das Plündern an der Oberfläche ist integriert. Es gibt Zombies und Schusswaffen; Bluteffekte lassen sich im Optionsmenü deaktivieren.', 'L’exploration de la surface est intégrée. Il y a des zombies et des armes à feu ; les projections de sang peuvent être désactivées dans les options.'],
+  ['// 08 — Questions', '// 08 — Fragen', '// 08 — Questions'],
+  ['Before you knock', 'Bevor du klopfst', 'Avant de frapper'],
+  ['Everything below is current as of the Steam store page. Specs and dates can still move.', 'Alle Angaben entsprechen dem aktuellen Stand der Steam-Seite. Anforderungen und Termine können sich noch ändern.', 'Les informations ci-dessous correspondent à la page Steam actuelle. Les caractéristiques et les dates peuvent encore changer.'],
+  ['When does it come out?', 'Wann erscheint es?', 'Quand sortira-t-il ?'],
+  ['Q4 2026 is the planned window. Wishlist on Steam and you get a mail the day it goes live.', 'Q4 2026 ist als Zeitraum geplant. Setze es auf deine Steam-Wunschliste und du erhältst am Veröffentlichungstag eine E-Mail.', 'La sortie est prévue au T4 2026. Ajoutez le jeu à votre liste de souhaits Steam pour recevoir un e-mail le jour de sa sortie.'],
+  ['What do I need to run it?', 'Welche Hardware brauche ich?', 'Quelle configuration faut-il ?'],
+  ['A 64-bit Windows 10 machine. The listed minimum is a Ryzen 5 2600X, 8 GB of RAM, an RTX 2060 and 1 GB of storage.', 'Einen 64-Bit-PC mit Windows 10. Als Minimum sind Ryzen 5 2600X, 8 GB RAM, RTX 2060 und 1 GB Speicher angegeben.', 'Un PC Windows 10 64 bits. La configuration minimale indiquée comprend un Ryzen 5 2600X, 8 Go de RAM, une RTX 2060 et 1 Go de stockage.'],
+  ['Single player or multiplayer?', 'Einzelspieler oder Mehrspieler?', 'Solo ou multijoueur ?'],
+  ['Single-player only, with Steam Family Sharing support.', 'Nur Einzelspieler, mit Unterstützung für Steam-Familienbibliotheken.', 'Solo uniquement, avec prise en charge du partage familial Steam.'],
+  ['Which languages are supported?', 'Welche Sprachen werden unterstützt?', 'Quelles langues sont prises en charge ?'],
+  ['The interface is available in fifteen languages, including English, German, Spanish, French, Japanese, Korean, Russian, Portuguese and Chinese. English also has full audio and subtitles.', 'Die Oberfläche ist in fünfzehn Sprachen verfügbar, darunter Englisch, Deutsch, Spanisch, Französisch, Japanisch, Koreanisch, Russisch, Portugiesisch und Chinesisch. Englisch bietet außerdem vollständige Sprachausgabe und Untertitel.', 'L’interface est disponible en quinze langues, dont l’anglais, l’allemand, l’espagnol, le français, le japonais, le coréen, le russe, le portugais et le chinois. L’anglais dispose également d’un doublage complet et de sous-titres.'],
+  ['Is there combat?', 'Gibt es Kämpfe?', 'Y a-t-il des combats ?'],
+  ['Some. You can go scavenging on the surface yourself, where hostile zombies are shot with firearms. Bullet impacts cause blood splatter, which can be turned off in the options menu.', 'Ein wenig. Du kannst selbst an der Oberfläche plündern und feindliche Zombies mit Schusswaffen bekämpfen. Treffer verursachen Bluteffekte, die sich im Optionsmenü deaktivieren lassen.', 'Un peu. Vous pouvez explorer vous-même la surface et affronter des zombies hostiles avec des armes à feu. Les impacts provoquent des projections de sang, désactivables dans les options.'],
+  ['What is the currency?', 'Was ist die Währung?', 'Quelle est la monnaie ?'],
+  ['Bullets. Prices, wages and hiring costs are all paid in ammunition, so every purchase is a decision about how safe you want to feel.', 'Patronen. Preise, Löhne und Rekrutierungskosten werden mit Munition bezahlt — jeder Kauf ist also eine Entscheidung darüber, wie sicher du dich fühlen willst.', 'Les balles. Prix, salaires et recrutements se paient en munitions : chaque achat détermine donc le niveau de sécurité que vous souhaitez conserver.'],
+  ['A survivor waiting at the counter', 'Ein Überlebender wartet am Tresen', 'Un survivant attend au comptoir'],
+  ['// 09 — Supply list', '// 09 — Versorgungsliste', '// 09 — Liste de ravitaillement'],
+  ['Get word when the door opens', 'Erfahre, wann sich die Tür öffnet', 'Soyez averti quand la porte s’ouvre'],
+  ['Follow the Steam page for build notes and the release notification. No extra account required.', 'Folge der Steam-Seite für Build-Notizen und die Veröffentlichungsbenachrichtigung. Kein zusätzliches Konto erforderlich.', 'Suivez la page Steam pour les notes de développement et l’annonce de sortie. Aucun compte supplémentaire requis.'],
+  ['// 10 — Who builds it', '// 10 — Wer es entwickelt', '// 10 — Qui le développe'],
+  ['AFTERMATH: Bunker Trader is developed and published by Daxin. Single-player, Windows, with Family Sharing support and an interface in fifteen languages.', 'AFTERMATH: Bunker Trader wird von Daxin entwickelt und veröffentlicht. Einzelspieler, Windows, Unterstützung für Familienbibliotheken und eine Oberfläche in fünfzehn Sprachen.', 'AFTERMATH: Bunker Trader est développé et publié par Daxin. Solo, Windows, partage familial et interface disponible en quinze langues.'],
+  ['RELEASE', 'VERÖFFENTLICHUNG', 'SORTIE'],
+  ['PLATFORM', 'PLATTFORM', 'PLATEFORME'],
+  ['GENRE', 'GENRE', 'GENRE'],
+  ['Sim / Indie', 'Simulation / Indie', 'Simulation / Indé'],
+  ['More from Daxin ↗', 'Mehr von Daxin ↗', 'Plus de Daxin ↗'],
+  ['Save it for', 'Setz es auf die Liste für', 'Gardez-le pour'],
+  ['the aftermath', 'die Zeit danach', 'l’après'],
+  ['Wishlisting is the whole marketing budget of a small studio. It costs you nothing and tells Steam the bunker is worth showing.', 'Wunschlisten sind das gesamte Marketingbudget eines kleinen Studios. Es kostet dich nichts und zeigt Steam, dass der Bunker sehenswert ist.', 'Les listes de souhaits représentent tout le budget marketing d’un petit studio. Cela ne vous coûte rien et indique à Steam que ce bunker mérite d’être montré.'],
+  ['Become the ultimate trading hub in a post-apocalyptic world. Coming Q4 2026.', 'Werde zum ultimativen Handelszentrum in einer postapokalyptischen Welt. Erscheint Q4 2026.', 'Devenez le centre commercial ultime d’un monde post-apocalyptique. Sortie au T4 2026.'],
+  ['GAME', 'SPIEL', 'JEU'],
+  ['Steam page', 'Steam-Seite', 'Page Steam'],
+  ['Community hub', 'Community-Hub', 'Communauté'],
+  ['News & updates', 'Neuigkeiten & Updates', 'Actualités'],
+  ['STUDIO', 'STUDIO', 'STUDIO'],
+  ['Daxin on Steam', 'Daxin auf Steam', 'Daxin sur Steam'],
+  ['Discussions', 'Diskussionen', 'Discussions'],
+  ['PAGE', 'SEITE', 'PAGE'],
+  ['© Daxin. All rights reserved.', '© Daxin. Alle Rechte vorbehalten.', '© Daxin. Tous droits réservés.'],
+  ['Mature content: alcohol, cigarettes, firearms, zombies. Blood effects can be disabled.', 'Nicht jugendfreie Inhalte: Alkohol, Zigaretten, Schusswaffen und Zombies. Bluteffekte können deaktiviert werden.', 'Contenu mature : alcool, cigarettes, armes à feu et zombies. Les effets de sang peuvent être désactivés.'],
+  ['Screenshot viewer', 'Screenshot-Ansicht', 'Visionneuse de captures'],
+  ['Close', 'Schließen', 'Fermer'],
+  ['← Prev', '← Zurück', '← Précédent'],
+  ['Next →', 'Weiter →', 'Suivant →'],
+  ['ESC TO CLOSE', 'ESC ZUM SCHLIESSEN', 'ÉCHAP POUR FERMER'],
+  ['AFTERMATH: Bunker Trader key art', 'Key Art zu AFTERMATH: Bunker Trader', 'Illustration principale d’AFTERMATH: Bunker Trader']
+];
+
+const TRANSLATIONS = {
+  de: Object.fromEntries(LOCALIZED_COPY.map((entry) => [entry[0], entry[1]])),
+  fr: Object.fromEntries(LOCALIZED_COPY.map((entry) => [entry[0], entry[2]]))
+};
+
 const STATS = [
   { key: 'combat', label: 'Combat', color: '#ef5350' },
   { key: 'defense', label: 'Defense', color: '#5a86f2' },
@@ -668,9 +876,16 @@ const FAQS = [
 ];
 
 class Component extends DCLogic {
-  state = { flipped: {}, hired: {}, bullets: 87, notice: '', noticeKind: 'ok', faqOpen: 0, shot: -1 };
+  state = { flipped: {}, hired: {}, bullets: 87, notice: '', noticeKind: 'ok', faqOpen: 0, shot: -1, language: 'en' };
 
   componentDidMount() {
+    let savedLanguage = 'en';
+    try {
+      const saved = window.localStorage.getItem('aftermath-language');
+      if (saved === 'de' || saved === 'fr') savedLanguage = saved;
+    } catch (error) {}
+    this.applyLanguage(savedLanguage);
+    if (savedLanguage !== this.state.language) this.setState({ language: savedLanguage });
     this.playVideos();
     this.scanReveals();
     this.scanTimer = setInterval(() => {
@@ -704,7 +919,11 @@ class Component extends DCLogic {
     this.updateDay();
   }
 
-  componentDidUpdate() { this.playVideos(); this.scanReveals(); }
+  componentDidUpdate() {
+    this.playVideos();
+    this.scanReveals();
+    this.applyLanguage(this.state.language);
+  }
 
   componentWillUnmount() {
     window.removeEventListener('scroll', this.onScroll);
@@ -714,6 +933,73 @@ class Component extends DCLogic {
     clearInterval(this.scanTimer);
     clearInterval(this.safetyTimer);
     if (this.videoObserver) this.videoObserver.disconnect();
+  }
+
+  setLanguage(language) {
+    if (language !== 'en' && language !== 'de' && language !== 'fr') return;
+    try { window.localStorage.setItem('aftermath-language', language); } catch (error) {}
+    this.setState({ language: language, notice: '' });
+  }
+
+  translated(value, language) {
+    if (language === 'en') return value;
+    return TRANSLATIONS[language][value] || value;
+  }
+
+  applyLanguage(language) {
+    document.documentElement.lang = language;
+    document.title = language === 'de'
+      ? 'AFTERMATH: Bunker Trader — Postapokalyptische Handelssimulation'
+      : language === 'fr'
+        ? 'AFTERMATH: Bunker Trader — Simulation de commerce post-apocalyptique'
+        : 'AFTERMATH: Bunker Trader — Post-apocalyptic Trading Simulation';
+
+    const descriptions = {
+      en: 'Build a safe trading hub after the apocalypse. Trade, craft, scavenge the surface and recruit survivors in AFTERMATH: Bunker Trader.',
+      de: 'Baue nach der Apokalypse einen sicheren Handelsplatz. Handle, fertige Gegenstände, plündere die Oberfläche und rekrutiere Überlebende in AFTERMATH: Bunker Trader.',
+      fr: 'Créez un refuge commercial après l’apocalypse. Échangez, fabriquez, explorez la surface et recrutez des survivants dans AFTERMATH: Bunker Trader.'
+    };
+    const metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) metaDescription.setAttribute('content', descriptions[language]);
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let current;
+    while ((current = walker.nextNode())) nodes.push(current);
+    nodes.forEach((node) => {
+      const parent = node.parentElement;
+      if (!parent || parent.closest('script, style')) return;
+      if (node.__i18nRendered !== undefined && node.nodeValue !== node.__i18nRendered) {
+        node.__i18nOriginal = node.nodeValue;
+      } else if (node.__i18nOriginal === undefined) {
+        node.__i18nOriginal = node.nodeValue;
+      }
+      const original = node.__i18nOriginal;
+      const key = original.trim();
+      if (!key) return;
+      const start = original.slice(0, original.indexOf(key));
+      const end = original.slice(original.indexOf(key) + key.length);
+      const rendered = start + this.translated(key, language) + end;
+      node.nodeValue = rendered;
+      node.__i18nRendered = rendered;
+    });
+
+    document.body.querySelectorAll('[aria-label], [title], [alt], [placeholder]').forEach((element) => {
+      if (!element.__i18nOriginalAttrs) element.__i18nOriginalAttrs = {};
+      if (!element.__i18nRenderedAttrs) element.__i18nRenderedAttrs = {};
+      ['aria-label', 'title', 'alt', 'placeholder'].forEach((attribute) => {
+        if (!element.hasAttribute(attribute)) return;
+        const value = element.getAttribute(attribute);
+        if (element.__i18nRenderedAttrs[attribute] !== undefined && value !== element.__i18nRenderedAttrs[attribute]) {
+          element.__i18nOriginalAttrs[attribute] = value;
+        } else if (element.__i18nOriginalAttrs[attribute] === undefined) {
+          element.__i18nOriginalAttrs[attribute] = value;
+        }
+        const rendered = this.translated(element.__i18nOriginalAttrs[attribute], language);
+        element.setAttribute(attribute, rendered);
+        element.__i18nRenderedAttrs[attribute] = rendered;
+      });
+    });
   }
 
   playVideos() {
@@ -802,7 +1088,8 @@ class Component extends DCLogic {
     if (e && e.stopPropagation) e.stopPropagation();
     if (this.state.hired[r.id]) return;
     if (this.state.bullets < r.cost) {
-      this.setState({ notice: 'Not enough bullets for ' + r.name + '. Sell something first.', noticeKind: 'bad' });
+      const language = this.state.language;
+      this.setState({ notice: this.translated('Not enough bullets for', language) + ' ' + this.translated(r.name, language) + '. ' + this.translated('Sell something first.', language), noticeKind: 'bad' });
       const box = document.getElementById('bulletbox');
       if (box) { box.style.animation = 'none'; void box.offsetWidth; box.style.animation = 'shakeX .45s ease'; }
       return;
@@ -811,7 +1098,7 @@ class Component extends DCLogic {
       bullets: s.bullets - r.cost,
       hired: Object.assign({}, s.hired, { [r.id]: true }),
       flipped: Object.assign({}, s.flipped, { [r.id]: false }),
-      notice: r.name + ' joined the barracks for ' + r.cost + ' bullets.',
+      notice: this.translated(r.name, s.language) + ' ' + this.translated('joined the barracks for', s.language) + ' ' + r.cost + ' ' + this.translated('bullets.', s.language),
       noticeKind: 'ok'
     }));
   }
@@ -822,6 +1109,7 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.state;
+    const language = s.language;
     const hiredCount = Object.keys(s.hired).filter((k) => s.hired[k]).length;
 
     const recruits = ROSTER.map((r) => {
@@ -829,8 +1117,10 @@ class Component extends DCLogic {
       const hired = !!s.hired[r.id];
       const afford = s.bullets >= r.cost;
       return {
-        name: r.name, grade: r.grade, cost: r.cost, portrait: r.portrait,
-        note: r.note, best: r.best, worst: r.worst, hired: hired,
+        name: this.translated(r.name, language), grade: r.grade, cost: r.cost, portrait: r.portrait,
+        costLabel: r.cost + ' ' + this.translated('BULLETS', language),
+        costLabelLower: r.cost + ' ' + this.translated('bullets', language),
+        note: this.translated(r.note, language), best: this.translated(r.best, language), worst: this.translated(r.worst, language), hired: hired,
         innerStyle: {
           position: 'relative', width: '100%', height: '100%',
           transformStyle: 'preserve-3d',
@@ -850,7 +1140,7 @@ class Component extends DCLogic {
         }),
         flip: () => this.flip(r.id),
         hire: (e) => this.hire(r, e),
-        hireLabel: hired ? 'In the barracks' : (afford ? 'Hire for ' + r.cost : 'Cannot afford'),
+        hireLabel: hired ? this.translated('In the barracks', language) : (afford ? this.translated('Hire for', language) + ' ' + r.cost : this.translated('Cannot afford', language)),
         hireStyle: {
           width: '100%', border: 0, cursor: hired ? 'default' : 'pointer',
           fontFamily: "'Space Mono', monospace", fontWeight: 700, fontSize: '11.5px',
@@ -865,6 +1155,12 @@ class Component extends DCLogic {
 
     return {
       yes: true,
+      useEnglish: () => this.setLanguage('en'),
+      useGerman: () => this.setLanguage('de'),
+      useFrench: () => this.setLanguage('fr'),
+      englishActive: language === 'en',
+      germanActive: language === 'de',
+      frenchActive: language === 'fr',
       recruits: recruits,
       bullets: s.bullets,
       bulletColor: s.bullets < 30 ? '#ef5350' : '#f2c010',
