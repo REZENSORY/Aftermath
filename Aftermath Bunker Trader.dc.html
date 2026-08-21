@@ -43,6 +43,9 @@
     .handling-shortcuts { flex-wrap:wrap; row-gap:12px !important; }
     .handling-scrim { background:linear-gradient(180deg,rgba(11,14,18,.94) 0%,rgba(11,14,18,.78) 55%,rgba(11,14,18,.5) 100%) !important; }
   }
+  .hero-headline { max-width: 17ch; }
+  html[lang="de"] .hero-headline { max-width: 24ch; }
+  html[lang="fr"] .hero-headline { max-width: 23ch; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
@@ -100,7 +103,7 @@
         <span style="font-family:Staatliches,sans-serif;font-size:clamp(30px,3.6vw,46px);letter-spacing:.08em;color:#f2c010">AFTERMATH</span>
         <span style="font-family:'Space Mono',monospace;font-size:clamp(10px,1vw,12.5px);letter-spacing:.42em;color:#a8b2bd;padding-top:9px">BUNKER TRADER</span>
       </div>
-      <h1 data-reveal="1" data-delay="120" style="font-family:Staatliches,sans-serif;font-weight:400;font-size:clamp(44px,7.4vw,112px);line-height:.86;letter-spacing:.01em;margin:0 0 24px;color:#f7f4e8;text-shadow:0 8px 40px rgba(0,0,0,.6);max-width:17ch">The surface is lost.<br />The counter is open.</h1>
+      <h1 class="hero-headline" data-reveal="1" data-delay="120" style="font-family:Staatliches,sans-serif;font-weight:400;font-size:clamp(44px,7.4vw,112px);line-height:.86;letter-spacing:.01em;margin:0 0 24px;color:#f7f4e8;text-shadow:0 8px 40px rgba(0,0,0,.6)">The surface is lost.<br />The counter is open.</h1>
       <p data-reveal="1" data-delay="190" style="max-width:56ch;font-size:clamp(16px,1.5vw,19.5px);line-height:1.62;color:#c3cbd4;margin:0 0 34px;text-wrap:pretty">A simulation game where your bunker becomes the safe space survivors need. Trade and craft items, organize them in storage, scavenge the surface yourself and hire personnel to send out on expeditions.</p>
       <div data-reveal="1" data-delay="260" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
         <a href="https://store.steampowered.com/app/5056230/AFTERMATH_Bunker_Trader/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:12px;background:#f2c010;color:#12151a;font-family:'Space Mono',monospace;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;padding:17px 26px;border:1px solid #f2c010;transition:transform .2s cubic-bezier(.2,.9,.2,1),box-shadow .2s ease" style-hover="transform:translateY(-3px);box-shadow:0 14px 32px rgba(242,192,16,.28)">Wishlist on Steam <span style="font-size:16px">&#8599;</span></a>
@@ -658,8 +661,8 @@ const LOCALIZED_COPY = [
   ['Wishlist on Steam', 'Auf die Steam-Wunschliste', 'Ajouter aux souhaits Steam'],
   ['See the bunker', 'Bunker erkunden', 'Voir le bunker'],
   ['Simulation · Post-apocalyptic · Single-player', 'Simulation · Postapokalypse · Singleplayer', 'Simulation · Post-apocalyptique · Solo'],
-  ['The surface is lost.', 'Die Oberfläche ist verloren.', 'La surface est perdue.'],
-  ['The counter is open.', 'Der Tresen hat geöffnet.', 'Le comptoir est ouvert.'],
+  ['The surface is lost.', 'Die Oberfläche ist weg.', 'La surface est perdue.'],
+  ['The counter is open.', 'Der Tresen ist offen.', 'Le comptoir est ouvert.'],
   ['A simulation game where your bunker becomes the safe space survivors need. Trade and craft items, organize them in storage, scavenge the surface yourself and hire personnel to send out on expeditions.', 'Ein Simulationsspiel, in dem dein Bunker zum unverzichtbaren Zufluchtsort wird: Handle und crafte wertvolle Güter, behalte die Ordnung im Lager, wage dich selbst zum Plündern an die Oberfläche und heuere Überlebende für riskante Expeditionen an.', 'Un jeu de simulation où votre bunker devient le refuge dont les survivants ont besoin. Échangez et fabriquez des objets, organisez vos réserves, explorez vous-même la surface et recrutez du personnel pour partir en expédition.'],
   ['SCROLL', 'SCROLLEN', 'DÉFILER'],
   ['Day 9 — 16:00', 'Tag 9 — 16:00', 'Jour 9 — 16:00'],
