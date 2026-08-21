@@ -29,6 +29,7 @@ const required = [
   'property="og:image"',
   'type="application/ld+json"',
   '<script defer src="/vendor/react.production.min.js"></script>',
+  '<script defer src="/vendor/lenis.min.js"></script>',
   '<script defer src="/support.js"></script>'
 ];
 const missing = required.filter((needle) => !html.includes(needle));

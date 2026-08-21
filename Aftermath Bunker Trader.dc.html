@@ -10,6 +10,7 @@
 <helmet>
 <style>
   html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  html.lenis { scroll-behavior: auto; }
   body { margin: 0; background: #0d1015; color: #e4e7ea; font-family: Karla, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   * { box-sizing: border-box; }
   a { color: #f2c010; text-decoration: none; }
@@ -62,7 +63,7 @@
         <span style="font-family:Staatliches,sans-serif;font-size:26px;letter-spacing:.06em;color:#f5f2e6">AFTERMATH</span>
         <span style="font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.32em;color:#f2c010;padding-top:4px">BUNKER TRADER</span>
       </a>
-      <nav aria-label="Main navigation" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-left:auto;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase">
+      <nav aria-label="Main navigation" data-lenis-prevent-horizontal style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-left:auto;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase">
         <div class="language-switcher" role="group" aria-label="Language">
           <button class="language-button" type="button" onClick="{{ useEnglish }}" aria-label="English" title="English" aria-pressed="{{ englishActive }}">
             <svg viewBox="0 0 60 36" aria-hidden="true" focusable="false"><rect width="60" height="36" fill="#012169"/><path d="M0 0L60 36M60 0L0 36" stroke="#fff" stroke-width="7"/><path d="M0 0L60 36M60 0L0 36" stroke="#c8102e" stroke-width="3.5"/><path d="M30 0V36M0 18H60" stroke="#fff" stroke-width="11"/><path d="M30 0V36M0 18H60" stroke="#c8102e" stroke-width="6"/></svg>
@@ -915,6 +916,18 @@ class Component extends DCLogic {
     window.addEventListener('scroll', this.onScroll, { passive: true });
     window.addEventListener('resize', this.onScroll, { passive: true });
     document.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
+    this.onAnchorClick = (e) => this.handleAnchorClick(e);
+    document.addEventListener('click', this.onAnchorClick);
+    this.lenisQuery = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : null;
+    this.onLenisMedia = () => {
+      if (this.lenisQuery && this.lenisQuery.matches) this.initLenis();
+      else this.destroyLenis();
+    };
+    if (this.lenisQuery) {
+      if (this.lenisQuery.addEventListener) this.lenisQuery.addEventListener('change', this.onLenisMedia);
+      else if (this.lenisQuery.addListener) this.lenisQuery.addListener(this.onLenisMedia);
+    }
+    this.onLenisMedia();
     this.onKey = (e) => {
       if (this.state.shot < 0) return;
       if (e.key === 'Escape') this.setState({ shot: -1 });
@@ -930,6 +943,7 @@ class Component extends DCLogic {
     this.initParticles();
     this.scanReveals();
     this.applyLanguage(this.state.language);
+    this.syncLenisLock();
   }
 
   componentWillUnmount() {
@@ -937,6 +951,12 @@ class Component extends DCLogic {
     window.removeEventListener('resize', this.onScroll);
     document.removeEventListener('scroll', this.onScroll, true);
     window.removeEventListener('keydown', this.onKey);
+    document.removeEventListener('click', this.onAnchorClick);
+    if (this.lenisQuery) {
+      if (this.lenisQuery.removeEventListener) this.lenisQuery.removeEventListener('change', this.onLenisMedia);
+      else if (this.lenisQuery.removeListener) this.lenisQuery.removeListener(this.onLenisMedia);
+    }
+    this.destroyLenis();
     clearInterval(this.scanTimer);
     clearInterval(this.safetyTimer);
     if (this.videoObserver) this.videoObserver.disconnect();
@@ -1011,6 +1031,54 @@ class Component extends DCLogic {
         element.__i18nRenderedAttrs[attribute] = rendered;
       });
     });
+  }
+
+  initLenis() {
+    if (this.lenis) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (this.lenisQuery && !this.lenisQuery.matches) return;
+    const LenisCtor = window.Lenis;
+    if (typeof LenisCtor !== 'function') return;
+    this.lenis = new LenisCtor({
+      autoRaf: true,
+      lerp: 0.12,
+      duration: 0.85,
+      wheelMultiplier: 0.85,
+      syncTouch: false,
+      anchors: false,
+      allowNestedScroll: true,
+      respectReducedMotion: true
+    });
+    this.lenis.on('scroll', this.onScroll);
+    this.syncLenisLock();
+  }
+
+  destroyLenis() {
+    if (!this.lenis) return;
+    this.lenis.destroy();
+    this.lenis = null;
+  }
+
+  handleAnchorClick(e) {
+    if (!this.lenis || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest && e.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href || href.charAt(0) !== '#') return;
+    let url;
+    try { url = new URL(link.href, window.location.href); } catch (error) { return; }
+    if (url.pathname !== window.location.pathname || url.search !== window.location.search) return;
+    const hash = decodeURIComponent(url.hash);
+    if (!hash || hash === '#') return;
+    if (!document.getElementById(hash.slice(1))) return;
+    e.preventDefault();
+    this.lenis.scrollTo(hash);
+  }
+
+  syncLenisLock() {
+    if (!this.lenis) return;
+    if (this.state.shot >= 0) this.lenis.stop();
+    else this.lenis.start();
   }
 
   playVideos() {

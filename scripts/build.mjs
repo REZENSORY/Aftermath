@@ -91,6 +91,8 @@ function metadata(siteUrl, fontCss) {
 </style>
 <script defer src="/vendor/react.production.min.js"></script>
 <script defer src="/vendor/react-dom.production.min.js"></script>
+<link rel="stylesheet" href="/vendor/lenis.css">
+<script defer src="/vendor/lenis.min.js"></script>
 <script defer src="/runtime-bridge.v3.js"></script>`;
 }
 
@@ -162,6 +164,8 @@ export async function build({ includePrerender = true } = {}) {
   await copyFile(resolve(root, "assets", "og.png"), resolve(outputDir, "assets", "og.png"));
   await copyFile(resolve(root, "node_modules", "react", "umd", "react.production.min.js"), resolve(outputDir, "vendor", "react.production.min.js"));
   await copyFile(resolve(root, "node_modules", "react-dom", "umd", "react-dom.production.min.js"), resolve(outputDir, "vendor", "react-dom.production.min.js"));
+  await copyFile(resolve(root, "node_modules", "lenis", "dist", "lenis.min.js"), resolve(outputDir, "vendor", "lenis.min.js"));
+  await copyFile(resolve(root, "node_modules", "lenis", "dist", "lenis.css"), resolve(outputDir, "vendor", "lenis.css"));
   const fonts = [
     ["@fontsource/staatliches/files/staatliches-latin-400-normal.woff2", "staatliches-400.woff2"],
     ["@fontsource/karla/files/karla-latin-400-normal.woff2", "karla-400.woff2"],
