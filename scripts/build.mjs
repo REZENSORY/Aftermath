@@ -62,7 +62,7 @@ function metadata(siteUrl, fontCss) {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="image_src" href="${image}">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/keyart-hero.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="/assets/keyart-hero.jpg" as="image" type="image/jpeg" fetchpriority="high">
 <link rel="preload" href="/fonts/staatliches-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/karla-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/space-mono-400.woff2" as="font" type="font/woff2" crossorigin>
