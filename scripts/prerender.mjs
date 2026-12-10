@@ -54,6 +54,9 @@ try {
   const snapshot = await page.locator("#dc-root").evaluate((root) => {
     const clone = root.cloneNode(true);
     clone.id = "dc-prerender";
+    // Time-limited content (e.g. the launch discount sticker) is rendered at runtime only,
+    // so the static fallback never advertises an expired offer.
+    clone.querySelectorAll("[data-prerender-omit]").forEach((element) => element.remove());
     clone.querySelectorAll("[data-reveal]").forEach((element) => {
       element.dataset.shown = "1";
       element.style.opacity = "1";

@@ -34,7 +34,8 @@ async function exists(path) {
 
 function metadata(siteUrl, fontCss) {
   const title = "AFTERMATH: Bunker Trader — Post-apocalyptic Trading Simulation";
-  const description = "Build a safe trading hub after the apocalypse. Trade, craft, scavenge the surface and recruit survivors in AFTERMATH: Bunker Trader.";
+  const description = "Out now on Steam: build a safe trading hub after the apocalypse. Trade, craft, scavenge the surface and recruit survivors in AFTERMATH: Bunker Trader.";
+  const steamUrl = "https://store.steampowered.com/app/5056230/AFTERMATH_Bunker_Trader/";
   const image = `${siteUrl}/assets/og.jpg`;
   const gameImage = `${siteUrl}/assets/keyart-hero.jpg`;
   const structuredData = JSON.stringify({
@@ -46,10 +47,20 @@ function metadata(siteUrl, fontCss) {
     image: gameImage,
     applicationCategory: "Game",
     gamePlatform: "Windows",
+    operatingSystem: "Windows 10",
     genre: ["Simulation", "Indie", "Post-apocalyptic"],
+    playMode: "SinglePlayer",
+    datePublished: "2026-12-09",
     author: { "@type": "Organization", name: "Daxin" },
     publisher: { "@type": "Organization", name: "Daxin" },
-    sameAs: ["https://store.steampowered.com/app/5056230/AFTERMATH_Bunker_Trader/"]
+    offers: {
+      "@type": "Offer",
+      url: steamUrl,
+      price: "9.99",
+      priceCurrency: "EUR",
+      availability: "https://schema.org/InStock"
+    },
+    sameAs: [steamUrl, "https://discord.gg/6zRaCfeuKz"]
   }).replaceAll("<", "\\u003c");
 
   return `
